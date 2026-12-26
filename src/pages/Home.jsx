@@ -1,11 +1,10 @@
 import { t } from '../i18n/index.js';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import { books, findBook, showcase } from '../data/books.js';
 import { useTitle } from '../hooks/useTitle.js';
 import BookCard from '../components/BookCard.jsx';
 import Cta from '../components/Cta.jsx';
-import { HeroFan, HeroOpen, HeroWall } from '../components/HeroVariants.jsx';
-import HeroSwiper from '../components/HeroSwiper.jsx';
+import HeroSlider from '../components/HeroSlider.jsx';
 import Icon from '../components/Icon.jsx';
 import NewsCards from '../components/NewsCards.jsx';
 import ProcessStory from '../components/ProcessStory.jsx';
@@ -23,16 +22,10 @@ const More = ({ to, children }) => (
 
 export default function Home() {
   useTitle();
-  // vaqtincha: uchta variantdan biri tanlanguncha /#/?v=1, 2, 3
-  const v = Number(useSearchParams()[0].get('v')) || 1;
-  const Visual = { 2: HeroOpen, 3: HeroFan }[v] ?? HeroWall;
   return (
     <>
-      <div className={`hero hv${v}`}>
-        <div className="wrap hg">
-          <HeroSwiper />
-          <Visual />
-        </div>
+      <div className="hero hsl-hero">
+        <HeroSlider />
       </div>
       <section className="wrap sec">
         <div className="top">

@@ -2897,3 +2897,308 @@ dialog.find input {
 .h2 {
   font-size: clamp(42px, 5vw, 76px);
 }
+
+/* hero: yangi ko‘rinish */
+.hero.hv1 {
+  background:
+    radial-gradient(700px 520px at 78% 18%, rgba(47, 75, 255, 0.55), #0000 70%),
+    radial-gradient(520px 420px at 8% 92%, rgba(214, 251, 90, 0.16), #0000 70%),
+    var(--ink);
+}
+.hero.hv1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#ffffff0d 1px, #0000 1px), linear-gradient(90deg, #ffffff0d 1px, #0000 1px);
+  background-size: 64px 64px;
+  mask: radial-gradient(ellipse at 30% 50%, #000 0%, #0000 70%);
+  pointer-events: none;
+}
+.hero .hs .h1 {
+  background: linear-gradient(100deg, #fff 30%, var(--lime) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 40px rgba(47, 75, 255, 0.5));
+}
+.hero .hs .h1::before {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-bottom: 24px;
+  border-radius: 6px;
+  background: var(--lime);
+  box-shadow: 0 0 24px var(--lime);
+}
+.wl {
+  mask: linear-gradient(90deg, #0000 0, #000 18%);
+}
+.wl img {
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.7);
+}
+.fl {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: #ffffff1f;
+  border: 1px solid #ffffff40;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  animation: flt 6s ease-in-out infinite;
+}
+.fl b {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--lime);
+}
+.fl span {
+  font-size: 14px;
+  color: #e6eaff;
+}
+.fl.f1 {
+  left: 52%;
+  bottom: 12%;
+}
+.fl.f2 {
+  right: 3%;
+  top: 14%;
+  animation-delay: -3s;
+}
+@keyframes flt {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@media (max-width: 960px) {
+  .fl {
+    display: none;
+  }
+}
+
+/* hero slayder */
+.hsl-hero {
+  background:
+    radial-gradient(800px 560px at 80% 30%, rgba(47, 75, 255, 0.6), #0000 70%),
+    radial-gradient(500px 400px at 5% 100%, rgba(214, 251, 90, 0.18), #0000 70%),
+    var(--ink);
+}
+.hsl-hero::before {
+  display: none;
+}
+.hsl-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 48px;
+  min-height: clamp(560px, calc(100svh - var(--hd)), 760px);
+  padding-block: 40px 90px;
+}
+.hsl-k {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff1a;
+  border: 1px solid #ffffff40;
+  color: var(--lime);
+  font-weight: 600;
+  font-size: 15px;
+}
+.hsl-h {
+  margin: 22px 0 14px;
+  font-weight: 650;
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hsl-a {
+  margin: 0 0 32px;
+  font-size: 20px;
+  color: #dfe5ff;
+}
+.hsl-c {
+  justify-self: center;
+  transform: rotate(4deg);
+  transition: transform 0.4s;
+}
+.hsl-c:hover {
+  transform: rotate(0) scale(1.03);
+}
+.hsl-c img {
+  display: block;
+  height: min(60svh, 520px);
+  border-radius: 14px;
+  box-shadow:
+    0 50px 90px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px #ffffff26;
+}
+.hsl .swiper-pagination {
+  bottom: 36px;
+}
+.hsl .swiper-pagination-bullet {
+  width: 40px;
+  height: 5px;
+  border-radius: 5px;
+  background: #fff;
+  opacity: 0.35;
+}
+.hsl .swiper-pagination-bullet-active {
+  background: var(--lime);
+  opacity: 1;
+}
+@media (max-width: 860px) {
+  .hsl-in {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 24px 80px;
+  }
+  .hsl-c img {
+    height: 300px;
+  }
+}
+
+/* yig‘ma muqovalar */
+.hsl-c {
+  position: relative;
+  transform: none;
+}
+.hsl-c:hover {
+  transform: scale(1.03);
+}
+.hsl-c .bk0 {
+  position: relative;
+  transform: rotate(3deg);
+}
+.hsl-c .bk1,
+.hsl-c .bk2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  filter: brightness(0.75);
+}
+.hsl-c .bk1 {
+  transform: rotate(-9deg) translateX(-14%);
+}
+.hsl-c .bk2 {
+  transform: rotate(-20deg) translateX(-26%);
+  filter: brightness(0.55);
+}
+.hsl-hero {
+  background-image:
+    linear-gradient(90deg, rgba(11, 15, 32, 0.96) 15%, rgba(11, 15, 32, 0.45) 70%, rgba(11, 15, 32, 0.2)),
+    radial-gradient(800px 560px at 80% 30%, rgba(47, 75, 255, 0.45), #0000 70%),
+    url(./assets/hero-bg.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* kartalar effekti */
+.hsl-h {
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 1;
+  margin: 22px 0 20px;
+  -webkit-line-clamp: unset;
+  display: block;
+  overflow: visible;
+}
+.hsl-a {
+  max-width: 33em;
+  margin: 0 0 32px;
+  font-size: 19px;
+}
+.hsl-s {
+  width: min(380px, 80%);
+  aspect-ratio: 600/806;
+  margin: 0 auto;
+  overflow: visible;
+}
+.hsl-s .swiper-slide {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  background: #fff;
+}
+.hsl-s .swiper-slide a,
+.hsl-s .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hsl-s .swiper-pagination {
+  bottom: -46px;
+}
+.hsl-in {
+  padding-bottom: 100px;
+}
+.hsl-s .swiper-pagination-bullet {
+  width: 24px;
+}
+
+/* chapdan o‘ngga uzluksiz o‘tadigan kitoblar */
+.hsl-s {
+  width: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  padding-block: 30px;
+  mask: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000);
+}
+.hsl-s .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+.hsl-s .swiper-slide {
+  width: 230px;
+  height: auto;
+  aspect-ratio: 600/806;
+  transition: transform 0.3s;
+}
+.hsl-s .swiper-slide:nth-child(odd) {
+  transform: translateY(-16px);
+}
+.hsl-s .swiper-slide:nth-child(even) {
+  transform: translateY(16px);
+}
+.hsl-s .swiper-slide:hover {
+  transform: translateY(0) scale(1.06);
+}
+
+/* 3D coverflow */
+.hsl-s {
+  mask: none;
+  overflow: visible;
+  padding-block: 20px 56px;
+  perspective: 1200px;
+}
+.hsl-s .swiper-wrapper {
+  transition-timing-function: ease !important;
+}
+.hsl-s .swiper-slide,
+.hsl-s .swiper-slide:nth-child(odd),
+.hsl-s .swiper-slide:nth-child(even),
+.hsl-s .swiper-slide:hover {
+  width: 270px;
+  transform-style: preserve-3d;
+  transition-property: transform, filter, opacity;
+  filter: brightness(0.55);
+}
+.hsl-s .swiper-slide-active {
+  filter: none;
+  box-shadow:
+    0 50px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 80px -10px rgba(47, 75, 255, 0.7);
+}
+.hsl-s .swiper-pagination {
+  bottom: 0;
+}
